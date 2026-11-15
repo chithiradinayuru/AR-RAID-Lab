@@ -2,101 +2,63 @@
 using UnityEngine;
 using TMPro;
 
-public class RAIDUIController : MonoBehaviour
+public class RAID1UIController : MonoBehaviour
 {
-    [Header("Educational UI")]
-    public TMP_Text raidDescription;
+    public TMP_Text explanationText;
 
-    private RAID0Controller raid0Controller;
+    private RAID1Controller raid1;
 
-    // Find the RAID model placed in AR.
-    private RAID0Controller GetRAIDController()
+   
+
+    private void OnDisable()
     {
-        if (raid0Controller == null)
-        {
-            raid0Controller =
-                FindAnyObjectByType<RAID0Controller>();
-
-            if (raid0Controller != null)
-            {
-                raid0Controller.OnExplanationChanged +=
-                    UpdateExplanation;
-            }
-        }
-
-        return raid0Controller;
+        if (raid1 != null)
+            raid1.OnExplanationChanged -= UpdateExplanation;
     }
 
-    // Update the educational information panel.
-    private void UpdateExplanation(string explanation)
+    private bool FindController()
     {
-        if (raidDescription != null)
+        RAID1Controller found = FindAnyObjectByType<RAID1Controller>();
+
+        if (found == null)
         {
-            raidDescription.text = explanation;
+            UpdateExplanation("Place the RAID system on a surface first.");
+            return false;
         }
+
+        if (raid1 != found)
+        {
+            if (raid1 != null)
+                raid1.OnExplanationChanged -= UpdateExplanation;
+
+            raid1 = found;
+            raid1.OnExplanationChanged += UpdateExplanation;
+        }
+
+        return true;
     }
 
-    // Start automatic RAID 0 simulation.
-    public void StartRAID0Simulation()
+    public void StartRAID1()
     {
-        RAID0Controller controller = GetRAIDController();
-
-        if (controller != null)
-        {
-            controller.StartRAID0();
-            Debug.Log("RAID 0 simulation started.");
-        }
-        else
-        {
-            Debug.LogWarning(
-                "Place the RAID system on a surface first."
-            );
-        }
+        if (FindController())
+            raid1.StartRAID1();
     }
 
-    // Perform one manual RAID 0 step.
-    public void NextRAID0Step()
+    public void NextStepRAID1()
     {
-        RAID0Controller controller = GetRAIDController();
-
-        if (controller != null)
-        {
-            controller.NextStep();
-            Debug.Log("RAID 0 next step executed.");
-        }
-        else
-        {
-            Debug.LogWarning(
-                "Place the RAID system on a surface first."
-            );
-        }
+        if (FindController())
+            raid1.NextStep();
     }
 
-    // Reset RAID 0 simulation.
-    public void ResetRAID0Simulation()
+    public void ResetRAID1()
     {
-        RAID0Controller controller = GetRAIDController();
-
-        if (controller != null)
-        {
-            controller.ResetRAID0();
-            Debug.Log("RAID 0 simulation reset.");
-        }
-        else
-        {
-            Debug.LogWarning(
-                "Place the RAID system on a surface first."
-            );
-        }
+        if (FindController())
+            raid1.ResetRAID1();
     }
 
-    // Unsubscribe from events when destroyed.
-    private void OnDestroy()
+    private void UpdateExplanation(string message)
     {
-        if (raid0Controller != null)
-        {
-            raid0Controller.OnExplanationChanged -=
-                UpdateExplanation;
-        }
+        if (explanationText != null)
+            explanationText.text = message;
     }
 }
