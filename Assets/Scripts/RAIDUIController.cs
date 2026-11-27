@@ -8,6 +8,9 @@ public class RAIDUIController : MonoBehaviour
     public TMP_Text titleText;
     public TMP_Text explanationText;
 
+    [Header("Mode Manager")]
+    public RAIDModeManager modeManager;
+
     private RAID0Controller raid0;
 
     private void OnDisable()
@@ -29,6 +32,21 @@ public class RAIDUIController : MonoBehaviour
                 "Place the RAID system on a surface first."
             );
 
+            return false;
+        }
+
+        if (modeManager == null)
+            modeManager = GetComponent<RAIDModeManager>();
+
+        if (modeManager == null)
+        {
+            Debug.LogError("RAID Mode Manager is missing!");
+            return false;
+        }
+
+        if (!modeManager.SwitchMode(
+            RAIDModeManager.RAIDMode.RAID0))
+        {
             return false;
         }
 
@@ -67,6 +85,11 @@ public class RAIDUIController : MonoBehaviour
 
     private void UpdateExplanation(string message)
     {
+        if (modeManager != null &&
+            modeManager.currentMode ==
+            RAIDModeManager.RAIDMode.RAID1)
+            return;
+
         if (explanationText != null)
             explanationText.text = message;
     }

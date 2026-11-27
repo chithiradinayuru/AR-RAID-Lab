@@ -5387,6 +5387,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RAIDUIController
   titleText: {fileID: 1029001928}
   explanationText: {fileID: 1983163356}
+  modeManager: {fileID: 1072620204}
 --- !u!114 &1072620203
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5401,6 +5402,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RAIDUIController
   titleText: {fileID: 1029001928}
   explanationText: {fileID: 1983163356}
+  modeManager: {fileID: 1072620204}
 --- !u!114 &1072620204
 MonoBehaviour:
   m_ObjectHideFlags: 0
