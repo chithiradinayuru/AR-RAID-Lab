@@ -5275,6 +5275,7 @@ GameObject:
   - component: {fileID: 1072620198}
   - component: {fileID: 1072620202}
   - component: {fileID: 1072620203}
+  - component: {fileID: 1072620204}
   m_Layer: 5
   m_Name: RAIDCanvas
   m_TagString: Untagged
@@ -5384,6 +5385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 776c1443deddc8340aa304039ecabb27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RAIDUIController
+  titleText: {fileID: 1029001928}
   explanationText: {fileID: 1983163356}
 --- !u!114 &1072620203
 MonoBehaviour:
@@ -5399,6 +5401,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RAIDUIController
   titleText: {fileID: 1029001928}
   explanationText: {fileID: 1983163356}
+--- !u!114 &1072620204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072620197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebb284d7828509e4a9c045c27ff16abb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RAIDModeManager
+  currentMode: 0
 --- !u!1 &1075000274
 GameObject:
   m_ObjectHideFlags: 0
@@ -6976,7 +6991,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Reset RAID 1
+  m_text: Reset RAID 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
