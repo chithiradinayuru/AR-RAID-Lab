@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2889762768059253790}
   - component: {fileID: 7384561659952417951}
   - component: {fileID: 10627617484024322}
+  - component: {fileID: 3007144669915366406}
   m_Layer: 0
   m_Name: RAIDSystem
   m_TagString: Untagged
@@ -93,6 +94,20 @@ MonoBehaviour:
   delayBetweenSteps: 1.5
   blockHeight: 0.19
   blockSpacing: 0.08
+--- !u!114 &3007144669915366406
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 671572231899539711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47f2a6158586e4e44b74ea9362474102, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DiskFailureController
+  disk1: {fileID: 8253832509341694287}
+  failedDiskMaterial: {fileID: 2100000, guid: 4a141c5e33c18ad4c881f3714c0cbb55, type: 2}
 --- !u!1 &2452859925416050485
 GameObject:
   m_ObjectHideFlags: 0
