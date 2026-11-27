@@ -2,58 +2,67 @@
 using UnityEngine;
 using TMPro;
 
-public class RAID1UIController : MonoBehaviour
+public class RAIDUIController : MonoBehaviour
 {
+    [Header("UI References")]
+    public TMP_Text titleText;
     public TMP_Text explanationText;
 
-    private RAID1Controller raid1;
-
-   
+    private RAID0Controller raid0;
 
     private void OnDisable()
     {
-        if (raid1 != null)
-            raid1.OnExplanationChanged -= UpdateExplanation;
+        if (raid0 != null)
+            raid0.OnExplanationChanged -= UpdateExplanation;
+
+        raid0 = null;
     }
 
     private bool FindController()
     {
-        RAID1Controller found = FindAnyObjectByType<RAID1Controller>();
+        RAID0Controller found =
+            FindAnyObjectByType<RAID0Controller>();
 
         if (found == null)
         {
-            UpdateExplanation("Place the RAID system on a surface first.");
+            UpdateExplanation(
+                "Place the RAID system on a surface first."
+            );
+
             return false;
         }
 
-        if (raid1 != found)
+        if (raid0 != found)
         {
-            if (raid1 != null)
-                raid1.OnExplanationChanged -= UpdateExplanation;
+            if (raid0 != null)
+                raid0.OnExplanationChanged -= UpdateExplanation;
 
-            raid1 = found;
-            raid1.OnExplanationChanged += UpdateExplanation;
+            raid0 = found;
+            raid0.OnExplanationChanged += UpdateExplanation;
         }
+
+        if (titleText != null)
+            titleText.text = "RAID 0 - Data Striping";
 
         return true;
     }
 
-    public void StartRAID1()
+    public void StartRAID0()
     {
         if (FindController())
-            raid1.StartRAID1();
+            raid0.StartRAID0();
     }
 
-    public void NextStepRAID1()
+    public void NextStep()
     {
         if (FindController())
-            raid1.NextStep();
+            raid0.NextStep();
     }
 
-    public void ResetRAID1()
+    public void ResetRAID0()
     {
         if (FindController())
-            raid1.ResetRAID1();
+            raid0.ResetRAID0();
     }
 
     private void UpdateExplanation(string message)

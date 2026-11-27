@@ -737,9 +737,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1072620202}
+      - m_Target: {fileID: 1072620203}
         m_TargetAssemblyTypeName: RAIDUIController, Assembly-CSharp
-        m_MethodName: ResetRAID0Simulation
+        m_MethodName: ResetRAID0
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2486,9 +2486,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1072620202}
+      - m_Target: {fileID: 1072620203}
         m_TargetAssemblyTypeName: RAIDUIController, Assembly-CSharp
-        m_MethodName: StartRAID0Simulation
+        m_MethodName: StartRAID0
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5090,9 +5090,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1072620202}
+      - m_Target: {fileID: 1072620203}
         m_TargetAssemblyTypeName: RAIDUIController, Assembly-CSharp
-        m_MethodName: NextRAID0Step
+        m_MethodName: NextStep
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5274,6 +5274,7 @@ GameObject:
   - component: {fileID: 1072620199}
   - component: {fileID: 1072620198}
   - component: {fileID: 1072620202}
+  - component: {fileID: 1072620203}
   m_Layer: 5
   m_Name: RAIDCanvas
   m_TagString: Untagged
@@ -5383,6 +5384,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 776c1443deddc8340aa304039ecabb27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RAIDUIController
+  explanationText: {fileID: 1983163356}
+--- !u!114 &1072620203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072620197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e474179eba2f54c4a90dfa98e5eefdd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RAIDUIController
+  titleText: {fileID: 1029001928}
   explanationText: {fileID: 1983163356}
 --- !u!1 &1075000274
 GameObject:
