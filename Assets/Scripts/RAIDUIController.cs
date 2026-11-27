@@ -28,9 +28,9 @@ public class RAIDUIController : MonoBehaviour
 
         if (found == null)
         {
-            UpdateExplanation(
-                "Place the RAID system on a surface first."
-            );
+            if (explanationText != null)
+                explanationText.text =
+                    "Place the RAID system on a surface first.";
 
             return false;
         }
@@ -86,9 +86,13 @@ public class RAIDUIController : MonoBehaviour
     private void UpdateExplanation(string message)
     {
         if (modeManager != null &&
-            modeManager.currentMode ==
-            RAIDModeManager.RAIDMode.RAID1)
+            modeManager.currentMode !=
+                RAIDModeManager.RAIDMode.RAID0 &&
+            modeManager.currentMode !=
+                RAIDModeManager.RAIDMode.None)
+        {
             return;
+        }
 
         if (explanationText != null)
             explanationText.text = message;
