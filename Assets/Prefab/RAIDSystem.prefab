@@ -52,7 +52,7 @@ MonoBehaviour:
   dataBlockPrefab: {fileID: 4639913264055384150, guid: 0c7033d90236aff4083be4131110b407, type: 3}
   disk1: {fileID: 8253832509341694287}
   disk2: {fileID: 6622590936822186201}
-  delayBetweenBlocks: 0.8
+  delayBetweenBlocks: 1.2
 --- !u!114 &7384561659952417951
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -68,8 +68,9 @@ MonoBehaviour:
   dataBlockPrefab: {fileID: 4639913264055384150, guid: 0c7033d90236aff4083be4131110b407, type: 3}
   disk1: {fileID: 8253832509341694287}
   disk2: {fileID: 6622590936822186201}
-  blockSpacing: 0.35
-  blockHeight: 0.2
+  delayBetweenBlocks: 1.2
+  blockHeight: 0.19
+  blockSpacing: 0.065
 --- !u!1 &2452859925416050485
 GameObject:
   m_ObjectHideFlags: 0
