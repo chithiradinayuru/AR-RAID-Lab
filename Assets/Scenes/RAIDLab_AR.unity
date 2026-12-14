@@ -2975,6 +2975,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6803edce0201f574f923fd9d10e5b30a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!20 &331264287 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 2512387469002778331, guid: 48cb3fb68c91eb94999fd99957eb0cae, type: 3}
+  m_PrefabInstance: {fileID: 331264285}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &332374253
 GameObject:
   m_ObjectHideFlags: 0
@@ -10361,11 +10366,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 508149c71f7e4c9469ec8d51460bc0bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RAIDTapIdentify
-  arCamera: {fileID: 0}
-  titleText: {fileID: 0}
-  explanationText: {fileID: 0}
-  comparisonPanel: {fileID: 0}
-  quizPanel: {fileID: 0}
+  arCamera: {fileID: 331264287}
+  titleText: {fileID: 1029001928}
+  explanationText: {fileID: 1983163356}
+  comparisonPanel: {fileID: 818481153}
+  quizPanel: {fileID: 4890277}
 --- !u!1 &1075000274
 GameObject:
   m_ObjectHideFlags: 0
