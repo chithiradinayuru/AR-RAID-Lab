@@ -124,11 +124,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 138a78280597366419543d36e6ae9e48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RAIDVisualIndicators
-  raidController: {fileID: 0}
-  diskFailureController: {fileID: 0}
-  dataTransferArrow: {fileID: 0}
-  failureIndicator: {fileID: 0}
-  recoveryIndicator: {fileID: 0}
+  raidController: {fileID: 127011744127853638}
+  diskFailureController: {fileID: 3007144669915366406}
+  dataTransferArrow: {fileID: 7250314087358757126}
+  failureIndicator: {fileID: 5350549964780298275}
+  recoveryIndicator: {fileID: 4612760428980581647}
   transferDuration: 0.22
   recoveryDuration: 2.5
   controllerLift: 0.12
@@ -889,6 +889,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: ee7896c2ccef8dc4c92eb512be4b6413, type: 3}
   m_PrefabInstance: {fileID: 5080501326110547314}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5350549964780298275 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: ee7896c2ccef8dc4c92eb512be4b6413, type: 3}
+  m_PrefabInstance: {fileID: 5080501326110547314}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5531186677710620766
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -962,6 +967,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a6a28ac3a285417458e753439e6aff8d, type: 3}
+--- !u!1 &4612760428980581647 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: a6a28ac3a285417458e753439e6aff8d, type: 3}
+  m_PrefabInstance: {fileID: 5531186677710620766}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5424587431203434421 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: a6a28ac3a285417458e753439e6aff8d, type: 3}
@@ -1040,6 +1050,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5d5b13eba9935064f8e8121bc753b9d3, type: 3}
+--- !u!1 &7250314087358757126 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 5d5b13eba9935064f8e8121bc753b9d3, type: 3}
+  m_PrefabInstance: {fileID: 7520769408965952599}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8058517065435653052 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 5d5b13eba9935064f8e8121bc753b9d3, type: 3}

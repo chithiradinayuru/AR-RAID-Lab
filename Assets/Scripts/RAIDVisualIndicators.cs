@@ -184,13 +184,14 @@ public class RAIDVisualIndicators : MonoBehaviour
 
         direction.y = 0f;
 
+        // Corrected arrow direction
         if (direction.sqrMagnitude > 0.0001f)
         {
             dataTransferArrow.transform.localRotation =
-                Quaternion.FromToRotation(
-                    Vector3.right,
-                    direction.normalized
-                );
+                Quaternion.LookRotation(
+                    direction.normalized,
+                    Vector3.up
+                ) * Quaternion.Euler(0f, 90f, 0f);
         }
 
         float duration =
