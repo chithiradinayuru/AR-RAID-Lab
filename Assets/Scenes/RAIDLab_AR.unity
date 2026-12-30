@@ -5575,6 +5575,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RAIDARPlacement
   raidPrefab: {fileID: 671572231899539711, guid: bcbfc2e302c25464a8f5a93c6ca95f63, type: 3}
   raycastManager: {fileID: 548974201}
+  arCamera: {fileID: 331264287}
 --- !u!4 &605470906
 Transform:
   m_ObjectHideFlags: 0

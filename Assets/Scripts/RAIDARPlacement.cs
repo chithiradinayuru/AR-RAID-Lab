@@ -10,6 +10,7 @@ public class RAIDARPlacement : MonoBehaviour
 {
     public GameObject raidPrefab;
     public ARRaycastManager raycastManager;
+    [SerializeField] private Camera arCamera;
 
     private GameObject placedRAID;
 
@@ -17,9 +18,6 @@ public class RAIDARPlacement : MonoBehaviour
 
     void Update()
     {
-        if (placedRAID != null)
-            return;
-
         Vector2 screenPosition;
 
         // Mouse input for Unity Editor XR Simulation.
@@ -58,11 +56,30 @@ public class RAIDARPlacement : MonoBehaviour
                 return;
         }
 
+        // Leave taps on the package to RAIDTapIdentify.
+        if (placedRAID != null)
+        {
+            Camera cameraToUse = arCamera != null ? arCamera : Camera.main;
+            if (cameraToUse == null)
+                return;
+
+            Ray ray = cameraToUse.ScreenPointToRay(screenPosition);
+            if (Physics.Raycast(ray, out RaycastHit hit, 100f) &&
+                hit.collider.transform.IsChildOf(placedRAID.transform))
+                return;
+        }
+
         if (raycastManager.Raycast(
             screenPosition,
             hits,
             TrackableType.PlaneWithinPolygon))
         {
+            if (placedRAID != null)
+            {
+                placedRAID.transform.position = hits[0].pose.position;
+                return;
+            }
+
             placedRAID = Instantiate(
                 raidPrefab,
                 hits[0].pose.position,
