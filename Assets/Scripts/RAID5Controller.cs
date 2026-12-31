@@ -166,6 +166,9 @@ public class RAID5Controller : MonoBehaviour
             0.06f
         );
 
+        var layers = FindAnyObjectByType<RAIDLayerVisibility>();
+        if (layers) layers.RegisterBlock(block, isParity);
+
         block.name = "RAID5_" +
                      disk.name + "_" + blockName;
 

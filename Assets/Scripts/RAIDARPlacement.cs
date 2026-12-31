@@ -86,6 +86,9 @@ public class RAIDARPlacement : MonoBehaviour
                 hits[0].pose.rotation
             );
 
+            var layers = FindAnyObjectByType<RAIDLayerVisibility>();
+            if (layers) layers.RegisterModel(placedRAID.transform);
+
             Debug.Log("RAID model placed successfully.");
         }
         else

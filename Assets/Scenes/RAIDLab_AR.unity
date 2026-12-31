@@ -10111,6 +10111,7 @@ GameObject:
   - component: {fileID: 1072620208}
   - component: {fileID: 1072620209}
   - component: {fileID: 1072620210}
+  - component: {fileID: 1072620211}
   m_Layer: 5
   m_Name: RAIDCanvas
   m_TagString: Untagged
@@ -10118,6 +10119,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1072620211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1072620197}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0917b3e1a71f4121ad08a226b1af3e82, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::RAIDLayerVisibility
+  buttonTemplate: {fileID: 2112252454}
 --- !u!114 &1072620198
 MonoBehaviour:
   m_ObjectHideFlags: 0

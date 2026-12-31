@@ -91,6 +91,9 @@ public class RAID0Controller : MonoBehaviour
             0.08f, 0.025f, 0.06f
         );
 
+        var layers = FindAnyObjectByType<RAIDLayerVisibility>();
+        if (layers) layers.RegisterBlock(block, false);
+
         block.name = "DataBlock_A" + (i + 1);
 
         OnExplanationChanged?.Invoke(explanations[i]);

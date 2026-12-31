@@ -114,6 +114,9 @@ public class RAID1Controller : MonoBehaviour
             0.08f, 0.025f, 0.05f
         );
 
+        var layers = FindAnyObjectByType<RAIDLayerVisibility>();
+        if (layers) layers.RegisterBlock(block, false);
+
         block.name =
             "RAID1_" + disk.name + "_" + blockName;
 
